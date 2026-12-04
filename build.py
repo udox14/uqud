@@ -124,8 +124,11 @@ def merge(J, K, U):
             done_units.append(uid)
     return errors, warns, done_units, done_kitab
 
-def matan_only(h):
-    """Ambil lafaz matan 'Uqud saja (isi <span class="m">) dari mt, tanpa kurung dan nomor takhrij."""
+_DIAC = re.compile(r'[ً-ٰـ]')
+# Lafaz pembuka matan yang menandai hadits/ayat/riwayat baru -> paragraf matan baru
+_BARU = ('وقال', 'قال', 'وروي', 'روي', 'وعن', 'عن', 'ويروى', 'يروى', 'وفي الحديث', 'وفي حديث')
+
+def _matan_spans(h):
     out = []
     for m in re.finditer(r'<span class="m">', h or ''):
         i, d = m.end(), 1
@@ -133,13 +136,32 @@ def matan_only(h):
             d += -1 if t.group(1) else 1
             if d == 0:
                 out.append(h[i:i + t.start()]); break
-    s = ' '.join(out)
+    return out
+
+def _bersih(s):
     s = re.sub(r'<sup class="fn">\d+</sup>', '', s)
     s = re.sub(r'^\s*\(|\)\s*$', '', s)
     s = re.sub(r'\)\s+\(', ' ', s)
     s = s.replace('(', '').replace(')', '')
-    s = re.sub(r'\s+', ' ', s).strip()
-    return '<p>%s</p>' % s if s else ''
+    return re.sub(r'\s+', ' ', s).strip()
+
+def matan_only(h):
+    """Ambil lafaz matan 'Uqud saja (isi <span class="m">) dari mt, tanpa kurung dan nomor takhrij.
+    Paragraf matan baru dimulai bila sebuah <p> di mt dibuka langsung dengan <span class="m">
+    yang lafaznya diawali قال/روي/عن (hadits/riwayat baru); selain itu disambung."""
+    paras = []
+    for p in re.findall(r'<p\b[^>]*>(.*?)</p>', h or '', re.S) or [h or '']:
+        spans = _matan_spans(p)
+        if not spans: continue
+        teks = _bersih(' '.join(spans))
+        if not teks: continue
+        awal = _DIAC.sub('', re.sub(r'<[^>]+>', '', spans[0])).lstrip(' ("')
+        baru = p.lstrip().startswith('<span class="m">') and awal.startswith(_BARU)
+        if paras and not baru:
+            paras[-1] += ' ' + teks
+        else:
+            paras.append(teks)
+    return ''.join('<p>%s</p>' % s for s in paras)
 
 def stats(K):
     A = [u for k in K for u in k['u']]

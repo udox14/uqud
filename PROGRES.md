@@ -1,11 +1,11 @@
 # PROGRES Syarh 'Uqud al-Lujjain
 
 <!-- OTOMATIS:MULAI -->
-_Diperbarui build.py, 2026-12-04 09:08 WIB_
+_Diperbarui build.py, 2026-12-04 09:41 WIB_
 
-- Bahasan berterjemah: **2 / 66** · bersyarah: **2**
-- Takhrij tercatat: 3
-- File syarah bahasan: B01: 2 bahasan
+- Bahasan berterjemah: **3 / 66** · bersyarah: **3**
+- Takhrij tercatat: 5
+- File syarah bahasan: B01: 3 bahasan
 <!-- OTOMATIS:SELESAI -->
 
 ## Status
@@ -13,7 +13,9 @@ _Diperbarui build.py, 2026-12-04 09:08 WIB_
 - 2026-12-04: Proyek dibuat. Sumber: ketabonline 55172 (75 hlm.) diambil lengkap ke `sumber/uqud-ketabonline.txt`. Kerangka 6 bagian, 66 bahasan, ±55 ribu huruf Arab gundul.
 - Sampel pertama: `01/kitab.json`, `01-001` (ayat mu'asyarah bil ma'ruf), `01-002` (wasiat Haji Wada') **disetujui**. PANDUAN dan AMBANG **TERKUNCI 2026-12-04**.
 - Revisi setelah sampel: tema dikalemkan (rose pudar + merah marun); tiap bahasan dibuka "Matan 'Uqud al-Lujjain" (Arab matan otomatis + `mtr`) sebelum syarah; SVG wajib kreatif (cek `SVG KOTAK`).
-- Eksekusi ditunda atas keputusan Udox. Posisi berikutnya: **01-003**.
+- Eksekusi ditunda atas keputusan Udox.
+- 2026-12-04: Eksekusi dimulai. `01-003` (hak istri riwayat Mu'awiyah bin Haidah + niat membayar mahar) selesai sebagai sampel eksekusi, `mkor` untuk kurung rusak hadits kedua. Menunggu review Udox. Posisi berikutnya: **01-004**.
+- 2026-12-04: `build.py` `matan_only()` diperbaiki atas izin Udox: kotak Matan kini memulai paragraf baru bila `<p>` di `mt` dibuka `<span class="m">` berawalan قال/روي/عن (hadits baru). 01-001 dan 01-002 tidak berubah.
 
 ## Keputusan Udox
 
